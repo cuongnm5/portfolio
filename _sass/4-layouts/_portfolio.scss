@@ -716,6 +716,32 @@ body.mp-page .mp-modal__title           { color: var(--mp-text); }
   margin: 0 0 14px;
 }
 
+.mp-modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.mp-modal__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mp-primary);
+  border: 1.5px solid var(--mp-primary);
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+    transform: translateY(-1px);
+  }
+}
+
 .mp-modal__tags {
   display: flex;
   flex-wrap: wrap;

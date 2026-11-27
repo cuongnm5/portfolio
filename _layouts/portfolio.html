@@ -407,6 +407,9 @@ layout: portfolio-base
       title: 'Running',
       color: '#E65100',
       groupBy: 'category',
+      links: [
+        { label: 'UTMB World Profile ↗', url: 'https://utmb.world/runner/5166320.cuong.nguyen' }
+      ],
       stats: [
         { value: '20:45',    label: '5 KM' },
         { value: '47:11',    label: '10 KM' },
@@ -443,8 +446,10 @@ layout: portfolio-base
         { date: 'Sep 2022', title: 'TMG Hoi An Discovery Marathon — 25K',                     category: 'Road',    images: ['/portfolio/images/activity/running-1.JPG'] },
         { date: 'Apr 2022', title: 'Joined VNG Run Club',                                     category: 'Road',     images: ['/portfolio/images/activity/vng1.JPG','/portfolio/images/activity/vng2.JPG','/portfolio/images/activity/vng3.JPG','/portfolio/images/activity/vng4.JPG','/portfolio/images/activity/vng5.JPG','/portfolio/images/activity/vng6.JPG'] },
         { date: 'Feb 2020', title: 'Started running',                                         category: 'Road',     images: [] },
+        { date: '2026',     title: 'Trekking Hoàng Ngưu Sơn',                                 category: 'Trekking', images: ['{{ site.baseurl }}/images/lifestyle/running/hoangnguuson1.jpg', '{{ site.baseurl }}/images/lifestyle/running/hoangnguuson2.jpg'] },
         { date: 'May 2024', title: 'Trekking Pha Luông',                                      category: 'Trekking', images: ['/portfolio/images/activity/phaluong.JPG', '/portfolio/images/activity/phaluong2.JPG'] },
-        { date: 'Apr 2021', title: 'Trekking Fansipan',                                       category: 'Trekking', images: [] }
+        { date: '2023',     title: 'Trekking Tà Giang',                                       category: 'Trekking', images: ['{{ site.baseurl }}/images/lifestyle/running/tagiang1.jpg', '{{ site.baseurl }}/images/lifestyle/running/tagiang2.jpg'] },
+        { date: 'Apr 2021', title: 'Trekking Fansipan',                                       category: 'Trekking', images: ['{{ site.baseurl }}/images/lifestyle/running/fansipan1.jpg', '{{ site.baseurl }}/images/lifestyle/running/fansipan2.jpg'] }
       ]
     },
     'ls-badminton': {
@@ -497,6 +502,16 @@ layout: portfolio-base
       (p.tags||[]).map(function(t){ return '<span class="mp-tag">'+esc(t)+'</span>'; }).join('');
 
     var html = '';
+
+    if (p.links && p.links.length) {
+      html += '<div class="mp-modal__links">';
+      p.links.forEach(function(l){
+        html += '<a class="mp-modal__link" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer"'
+              + (p.color ? ' style="color:'+esc(p.color)+';border-color:'+esc(p.color)+'"' : '')
+              + '>'+esc(l.label)+'</a>';
+      });
+      html += '</div>';
+    }
 
     if (p.timeline) {
       // Stats (personal records) above the timeline
